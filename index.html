@@ -41,7 +41,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 .lente{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;padding:0;background:transparent;border-radius:50%}
 /* apertura */
 #apertura .citta{position:absolute;inset:0 0 auto;width:100%;height:auto}
-#apertura h1{position:relative;padding:max(22px,4cqh) 20px 0;text-align:center;font:400 34px/1.12 var(--num)}
+#apertura h1{position:relative;padding:max(22px,4cqh) 20px 0;text-align:center;font:400 34px/1.12 var(--num);text-shadow:0 0 4px var(--panna),0 0 10px var(--panna),0 0 18px var(--panna)}
 #apertura .piano{position:relative;margin-top:auto;padding:16px 24px 22px;background:var(--carta);border-top:6px solid var(--bruno);display:grid;gap:14px;text-align:center}
 #apertura .piano p{text-wrap:balance}
 .link{border:0;background:none;min-height:44px;margin:-8px 0 -10px;color:var(--rame);font-weight:700;text-decoration:underline;text-underline-offset:4px}
@@ -319,7 +319,7 @@ function vai(p){pulisci();const to=$('.toast');if(to)to.remove();S.p=p;salva();v
 function disegna(){({apertura,carta,enigma,esatto,targa,finale}[S.p]||apertura)()}
 function apertura(){
  const gia=S.e>0||S.ind.some(Boolean)||S.prec;
- app.innerHTML=`<main class="schermo" id="apertura"><div style="position:absolute;inset:0 0 auto"><img class="citta" style="position:static" src="img/apertura.jpg" width="756" height="1344" alt="Steam Bison al tramonto: la torre dell’orologio, le ciminiere e una locomotiva in primo piano">${lente('torre',47.9,36.2)}</div>
+ app.innerHTML=`<main class="schermo" id="apertura"><div style="position:absolute;inset:0 0 auto"><img class="citta" style="position:static" src="img/apertura.jpg" width="756" height="1344" alt="Layton e Luke si sporgono da un dirigibile sopra i tetti e i comignoli di Steam Bison">${lente('torre',88.2,39.4)}</div>
  <h1 style="pointer-events:none">Lo scrigno<br>di Steam Bison</h1><div class="piano"><p>Tre enigmi, tre cifre, un lucchetto. Il professore ha raccolto gli indizi. Ora tocca a Lei, Eleanor.</p>
  <button class="b" data-a="inizia">${gia?'Riprenda l’indagine':'Comincia l’indagine'}</button>${gia?'<button class="link" data-a="ricomincia">Ricominciare da capo</button>':''}</div>${ac?'':`<button class="soglia" data-a="entra">${ruota(120,12,'#E0A93B','#3B2314',toppa)}<span>Tocchi per entrare</span></button>`}</main>`}
 function carta(){
@@ -370,7 +370,7 @@ function esatto(){
  app.innerHTML=`<main class="schermo" id="esatto"><div class="quadro"><div class="centro"><img src="img/ingranaggio.jpg" width="856" height="944" alt="Un grande ingranaggio d’ottone"><svg viewBox="0 0 390 430" role="img" aria-label="Cifra trovata: ${e.ok}"><g class="cifra">${cif(e.ok,197,218,1.15,'#062423')}${cif(e.ok,195,215,1.15,'#FFF6E4')}</g></svg></div></div>
  <div class="sotto"><div class="cima"><h1>${['Prima','Seconda','Terza'][S.e]} cifra</h1><div class="trov" aria-label="Cifre trovate">${E.map((x,j)=>`<span>${j<=S.e?x.ok:''}</span>`).join('')}</div></div><p>${e.spiega}</p><p class="guad">${S.guad||e.pic} picarati guadagnati${fine?`, ${S.punti} in tutto`:''}</p><button class="b" data-a="avanti">${fine?'Vediamo la targhetta':'Al prossimo enigma'}</button></div></main>`}
 function finale(){
- app.innerHTML=`<main class="schermo" id="apertura"><img class="citta" src="img/apertura.jpg" width="756" height="1344" alt="Steam Bison al tramonto">
+ app.innerHTML=`<main class="schermo" id="apertura"><img class="citta" src="img/apertura.jpg" width="756" height="1344" alt="Layton e Luke sopra i tetti di Steam Bison">
  <h1>Complimenti,<br>Eleanor!</h1><div class="piano"><p>Tre enigmi risolti e ${S.punti} picarati: il professore sarebbe fiero di Lei. Ora guardi che cosa custodisce lo scrigno…</p>
  <button class="link" data-a="targa">Rivedere la targhetta</button></div></main>`}
 let ang=0,girata=false;
