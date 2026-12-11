@@ -177,7 +177,7 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 #esatto .cifra{transform-box:fill-box;transform-origin:center;animation:timbro .55s .12s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes timbro{from{transform:scale(3.2);opacity:0}}
 #esatto .sotto{flex:1 0 auto;background:var(--bruno);color:var(--panna);padding:16px 22px 22px;display:flex;flex-direction:column;gap:10px}
-#esatto .b,#targa .b{margin-top:auto;flex:none}
+#esatto .b,#targa .due{margin-top:auto;flex:none}
 #esatto{background:var(--bruno)}
 #esatto h1{white-space:nowrap;font:400 28px/1 var(--num);color:var(--ottone)}
 .cima{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -216,14 +216,14 @@ const $=(s,r=document)=>r.querySelector(s),app=$('#app'),tel=$('#tel'),calmo=mat
 const k=t=>`<strong class="k">${t}</strong>`;
 /* ---------- enigmi ---------- */
 const E=[
-{n:1,tit:'Le tre valvole',pic:[20,18,15],ok:'1',
- q:`In cantina ci sono ${k('tre valvole chiuse')}. ${k('Una sola')} accende la lampada a gas in soffitta, che da laggiù non si vede. Può aprirle e chiuderle quanto vuole.<br>${k('Quante volte')} deve salire, come minimo, per sapere qual è quella giusta?`,
+{n:1,tit:'Le tre valvole',pic:20,ok:'1',
+ q:`In cantina ci sono ${k('tre valvole chiuse')}. ${k('Una sola')} accende la lampada a gas in soffitta, che da laggiù non si vede. Prima di salire può aprirne e chiuderne ${k('quante vuole')}, anche insieme.<br>${k('Quante salite')} bastano per capire qual è?`,
  ind:['Salire e scendere è faticoso. Prima di farlo, conviene preparare bene le valvole: ne può usare più di una.','Una lampada a gas non è soltanto accesa o spenta. Che cosa le succede, se resta accesa per un po’?','Una lampada spenta da poco è ancora calda. Apra una valvola, aspetti, la chiuda e ne apra un’altra. Poi salga.'],
- no:{0:'Senza salire mai, la lampada resta un mistero.',2:'Con due salite ci riesce di sicuro, ma se ne può risparmiare una.',3:'Una salita per valvola è troppo. Pensi a come prepararle prima di salire.'},def:'Ci vuole molto meno. Le Sue gambe ringrazieranno.',
+ no:{0:'Senza salire mai, la lampada resta un mistero.',2:'Non è così. Osservi bene la lampada: può dirLe più di quanto sembri.',3:'Una salita per valvola è troppo. Pensi a come prepararle prima di salire.'},def:'Ci vuole molto meno. Le Sue gambe ringrazieranno.',
  spiega:'Basta salire una volta. Si apre la A per qualche minuto, la si chiude e si apre la B. In soffitta: lampada accesa, è la B; spenta ma calda, è la A; fredda, è la C.',
  moneta:[4.2,68],alt:'Casa in sezione: lampada a gas spenta in soffitta, un groviglio di tubi e tre valvole in cantina',img:'valvole.jpg',w:936,h:720,
  sopra:()=>[[26.4,'A'],[43,'B'],[60,'C']].map(([x,l])=>`<span class="lett" style="left:${x}%;top:89.3%">${l}</span>`).join('')},
-{n:2,tit:'L’automa scalatore',pic:[30,27,23],ok:'9',
+{n:2,tit:'L’automa scalatore',pic:30,ok:'9',
  q:`Un automa scala una torre di ${k('11 metri')}. Di giorno ${k('sale di 3 metri')}, di notte ${k('scivola giù di 2')}.<br>${k('In quale giorno')} arriva in cima?`,
  ind:['Sembra che l’automa guadagni un metro al giorno. È vero, ma solo finché di notte scivola.','Si chieda che cosa succede il giorno in cui tocca la cima. Deve ancora scivolare?','L’ultimo giorno sale di 3 metri e arriva. Gli basta quindi svegliarsi a quota 8. Quale mattina accade?'],
  no:{11:'Sarebbe giusto se scivolasse anche dopo aver toccato la cima.',10:'Ci è vicina! Guardi bene dove si trova la mattina dell’ultimo giorno.',8:'Ci è vicina! Dopo otto notti è a 8 metri: gli manca un’ultima salita.',4:'Salirebbe così in fretta solo se di notte non scivolasse.'},def:'Provi a seguirlo giorno per giorno sul foglio degli appunti.',
@@ -234,8 +234,8 @@ const E=[
   for(const m of[0,3,11])o+=`<text x="252" y="${y(m)+5}" ${F} fill="#FFF6E4">${m} m</text>`;
   o+=`<path d="M132 ${y(0)-4}V${y(3)}m-8 9l8-9 8 9" fill="none" stroke="#0C2B2C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="118" y="${y(1.7)+3}" text-anchor="end" ${F} fill="#0C2B2C">+3 di giorno</text><path d="M289 ${y(3)}V${y(1)}m-8-9l8 9 8-9" fill="none" stroke="#F0A884" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="302" y="${y(2)+3}" ${F} fill="#FFF6E4">−2 di notte</text>`;
   return `<svg class="sopra" aria-hidden="true" viewBox="0 0 390 226">${o}</svg>`}},
-{n:3,tit:'La torta del professore',pic:[40,35,30],ok:'8',
- q:`Con ${k('tre tagli dritti')}, senza spostare i pezzi, in ${k('quante parti al massimo')} si può dividere questa torta?`,
+{n:3,tit:'La torta del professore',pic:40,ok:'8',
+ q:`Con ${k('tre tagli')}, senza spostare i pezzi, in ${k('quante parti al massimo')} si può dividere questa torta?`,
  ind:['Con due tagli a croce si ottengono 4 parti. Il terzo taglio deve incontrare più pezzi possibile.','Quasi tutti guardano la torta dall’alto. Un vero investigatore le gira intorno.','Chi ha detto che il coltello deve scendere dall’alto? Provi a tagliarla di lato, come per farcirla.'],
  no:{6:'Se i tagli si incontrano tutti al centro sono 6, ma si può fare di meglio.',7:'Ottimo, se la torta fosse un disegno. Provi a guardarla anche di lato.',4:'Con 4 parti ha usato solo due tagli.',5:'Si può fare di meglio: ogni taglio deve incontrare più pezzi possibile.'},def:'Non con tre soli tagli. Faccia una prova sul foglio degli appunti.',
  spiega:'Due tagli a croce dall’alto fanno 4 fette. Il terzo, orizzontale, le divide tutte a metà: in tutto 8 parti, e una fetta con le ciliegie per Luke.',
@@ -259,7 +259,7 @@ function accendi(){
  volume(.1);for(const n of[...BRANI,...SUONI])grezzi[n].then(a=>a&&new Promise((s,j)=>ac.decodeAudioData(a.slice(0),s,j))).then(b=>{if(!b)return;buf[n]=b;musica()}).catch(()=>{});
 }
 function musica(){
- const n=S.p==='apertura'?'anteprima':'enigmi';if(!ac||!buf[n]||mus?.n===n)return;
+ const n=S.p==='apertura'||S.p==='finale'?'anteprima':'enigmi';if(!ac||!buf[n]||mus?.n===n)return;
  const t=ac.currentTime,s=ac.createBufferSource(),g=ac.createGain();
  if(mus){const v=mus.g.gain;v.cancelScheduledValues(t);v.setValueAtTime(v.value,t);v.linearRampToValueAtTime(0,t+1);mus.s.stop(t+1)}
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.5);s.buffer=buf[n];s.loop=true;s.connect(g);g.connect(gMus);s.start();mus={n,s,g}}
@@ -314,9 +314,9 @@ const grida=t=>`<div class="grido" aria-hidden="true">${[...t].map((c,i)=>`<span
 let tm=[];const dopo=(f,ms)=>tm.push(setTimeout(f,calmo?Math.min(ms,300):ms));
 const pulisci=()=>{tm.forEach(clearTimeout);tm=[]};
 let esito,val='',tacc=0,memo=[[],[],[]],occupato=false;
-const picOra=i=>E[i].pic[Math.min(S.err[i],2)];
+const picOra=i=>Math.max(10,E[i].pic-5*S.err[i]);
 function vai(p){pulisci();const to=$('.toast');if(to)to.remove();S.p=p;salva();val='';tacc=0;occupato=false;disegna();musica()}
-function disegna(){({apertura,carta,enigma,esatto,targa}[S.p]||apertura)()}
+function disegna(){({apertura,carta,enigma,esatto,targa,finale}[S.p]||apertura)()}
 function apertura(){
  const gia=S.e>0||S.ind.some(Boolean)||S.prec;
  app.innerHTML=`<main class="schermo" id="apertura"><div style="position:absolute;inset:0 0 auto"><img class="citta" style="position:static" src="img/apertura.jpg" width="756" height="1344" alt="Steam Bison al tramonto: la torre dell’orologio, le ciminiere e una locomotiva in primo piano">${lente('torre',47.9,36.2)}</div>
@@ -368,13 +368,17 @@ function verdetto(){
 function esatto(){
  const e=E[S.e],fine=S.e===2;
  app.innerHTML=`<main class="schermo" id="esatto"><div class="quadro"><div class="centro"><img src="img/ingranaggio.jpg" width="856" height="944" alt="Un grande ingranaggio d’ottone"><svg viewBox="0 0 390 430" role="img" aria-label="Cifra trovata: ${e.ok}"><g class="cifra">${cif(e.ok,197,218,1.15,'#062423')}${cif(e.ok,195,215,1.15,'#FFF6E4')}</g></svg></div></div>
- <div class="sotto"><div class="cima"><h1>${['Prima','Seconda','Terza'][S.e]} cifra</h1><div class="trov" aria-label="Cifre trovate">${E.map((x,j)=>`<span>${j<=S.e?x.ok:''}</span>`).join('')}</div></div><p>${e.spiega}</p><p class="guad">${S.guad||e.pic[0]} picarati guadagnati${fine?`, ${S.punti} in tutto`:''}</p><button class="b" data-a="avanti">${fine?'Vediamo la targhetta':'Al prossimo enigma'}</button></div></main>`}
+ <div class="sotto"><div class="cima"><h1>${['Prima','Seconda','Terza'][S.e]} cifra</h1><div class="trov" aria-label="Cifre trovate">${E.map((x,j)=>`<span>${j<=S.e?x.ok:''}</span>`).join('')}</div></div><p>${e.spiega}</p><p class="guad">${S.guad||e.pic} picarati guadagnati${fine?`, ${S.punti} in tutto`:''}</p><button class="b" data-a="avanti">${fine?'Vediamo la targhetta':'Al prossimo enigma'}</button></div></main>`}
+function finale(){
+ app.innerHTML=`<main class="schermo" id="apertura"><img class="citta" src="img/apertura.jpg" width="756" height="1344" alt="Steam Bison al tramonto">
+ <h1>Complimenti,<br>Eleanor!</h1><div class="piano"><p>Tre enigmi risolti e ${S.punti} picarati: il professore sarebbe fiero di Lei. Ora guardi che cosa custodisce lo scrigno…</p>
+ <button class="link" data-a="targa">Rivedere la targhetta</button></div></main>`}
 let ang=0,girata=false;
 function targa(){
  ang=0;girata=false;
  const c=(n,x)=>`<g class="inc">${cif(n,x+1.5,214.8,1.08,'#FBE7A8',14)}${cif(n,x,213,1.08,'#3B2506',14)}</g>`;
  app.innerHTML=`<main class="schermo" id="targa"><div class="quadro"><div class="giro" aria-label="Targhetta: si può girare con un dito"><div class="centro"><img src="img/targhetta.jpg" width="907" height="930" alt="Targhetta d’ottone avvitata su un vecchio baule" draggable="false"><svg viewBox="0 0 390 400" role="img" aria-label="Le cifre incise si leggono 1, 9, 8, ma la scritta Officine di Steam Bison è capovolta">${c(1,99)}${c(9,195)}${c(8,291)}<g class="inc" ><g transform="rotate(180 195 127)" font-family="Limelight,Georgia,serif" font-size="16" text-anchor="middle"><text x="194" y="131" fill="#FBE7A8">Officine di Steam Bison</text><text x="195" y="132" fill="#3B2506">Officine di Steam Bison</text></g></g></svg></div></div></div>
- <div class="sotto"><h1>La combinazione è completa</h1><p class="dice" role="status">${S.sp?SPINTE[S.sp-1]:`Provi ad aprire lo scrigno. Se il lucchetto resiste, non dubiti dei Suoi calcoli: un buon enigma premia chi sa ${k('cambiare prospettiva')}.`}</p><button class="b" data-a="spinta" ${S.sp>=3?'hidden':''}>Il lucchetto non si apre</button></div></main>`;
+ <div class="sotto"><h1>La combinazione è completa</h1><p class="dice" role="status">${S.sp?SPINTE[S.sp-1]:`Provi ad aprire lo scrigno. Se il lucchetto resiste, non dubiti dei Suoi calcoli: un buon enigma premia chi sa ${k('cambiare prospettiva')}.`}</p><div class="due"><button class="b vuoto" data-a="spinta" ${S.sp>=3?'hidden':''}>Non si apre</button><button class="b" data-a="aperto">Si è aperto!</button></div></div></main>`;
  app.querySelectorAll('.inc').forEach((g,i)=>dopo(()=>{g.classList.add('si');suona('incide',i===3?.4:1)},700+i*620));
  const g=$('.giro');let a0=null,b0=0,mosso=false;
  const A=ev=>{const r=$('.quadro').getBoundingClientRect();return Math.atan2(ev.clientY-r.top-r.height/2,ev.clientX-r.left-r.width/2)*180/Math.PI};
@@ -417,6 +421,8 @@ const A={
  canc(){val=val.slice(0,-1);suona('tasto');scrivi()},
  fatto(){suona('piuma');$('#velo').remove()},
  rispondi(){if(!val){A.scrivi();return}suona('scatto');verdetto()},
+ aperto(){vai('finale');abbassa(3600);suona('svolta')},
+ targa(){suona('pagina');vai('targa')},
  riprova(){suona('pagina');vai('enigma')},
  aiutino(){suona('pagina');vai('enigma');tacc=Math.min(3,S.ind[S.e]+1);taccuino()},
  avanti(){suona('vapore');if(S.e<2){S.e++;vai('carta')}else vai('targa')},
