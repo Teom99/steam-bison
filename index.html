@@ -130,9 +130,9 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 /* verdetto: il professore ci pensa (frame 1-3), poi reagisce (frame 4); lo schermo resta nero */
 #verdetto{z-index:30;overflow:hidden;background:#000;color:var(--panna);align-items:center;justify-content:flex-end}
 #verdetto .prof{position:absolute;inset:0}
-#verdetto .prof img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:entra .15s ease-out both}
+#verdetto .prof img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:entra .15s ease-out both}
+#verdetto .prof img.esce{animation:esce .15s ease-in forwards}@keyframes esce{to{opacity:0}}
 #verdetto .scr{position:relative;width:100%;padding:0 22px 26px;text-align:center;display:grid;gap:12px}
-#verdetto .attesa{position:absolute;left:0;right:0;top:9cqh;text-align:center;font:400 38px/1.1 var(--num);color:var(--ottone)}
 #verdetto .grido{position:absolute;left:0;right:0;top:7cqh;text-align:center;font:400 58px/1 var(--num);color:var(--ottone);display:flex;justify-content:center}
 #verdetto .grido span{animation:lettera .5s calc(.08s*var(--i) + .1s) cubic-bezier(.2,1.8,.4,1) both;-webkit-text-stroke:0;text-shadow:0 3px 0 #6E4610}
 @keyframes lettera{from{transform:translateY(-90px) scale(1.6);opacity:0}}
@@ -236,8 +236,8 @@ function musica(){
  if(mus){const v=mus.g.gain;v.cancelScheduledValues(t);v.setValueAtTime(v.value,t);v.linearRampToValueAtTime(0,t+1);mus.s.stop(t+1)}
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+1.5);s.buffer=buf[n];s.loop=true;s.connect(g);g.connect(gMus);s.start();mus={n,s,g}}
 let sotto=false;
-function volume(t=.4){if(!ac)return;const v=S.muto?0:sotto?.07:.34,n=ac.currentTime;gMus.gain.cancelScheduledValues(n);gMus.gain.setValueAtTime(gMus.gain.value,n);gMus.gain.linearRampToValueAtTime(v,n+t);gFx.gain.setTargetAtTime(S.muto?0:.8,n,.03)}
-function abbassa(ms){sotto=true;volume(.25);clearTimeout(abbassa.t);abbassa.t=setTimeout(()=>{sotto=false;volume(1.2)},ms)}
+function volume(t=.4){if(!ac)return;const v=S.muto?0:sotto!==false?sotto:.34,n=ac.currentTime;gMus.gain.cancelScheduledValues(n);gMus.gain.setValueAtTime(gMus.gain.value,n);gMus.gain.linearRampToValueAtTime(v,n+t);gFx.gain.setTargetAtTime(S.muto?0:.8,n,.03)}
+function abbassa(ms,liv=.07){sotto=liv;volume(.25);clearTimeout(abbassa.t);abbassa.t=setTimeout(()=>{sotto=false;volume(1.2)},ms)}
 function suona(n,v=1){if(!ac||!buf[n]||S.muto)return;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=buf[n];s.connect(g);g.connect(gFx);s.start();return s}
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})});
 /* ---------- pezzi grafici ---------- */
@@ -301,16 +301,15 @@ function scrivi(){const x=$('#velo .vis');if(x)x.textContent=val;const r=$('.ris
 function verdetto(){
  if(occupato)return;occupato=true;
  const i=S.e,e=E[i],v=String(+val),giusto=v===e.ok,d=document.createElement('div');d.className='schermo';d.id='verdetto';d.setAttribute('role','status');
- d.innerHTML=`<div class="prof"></div><p class="attesa">Vediamo…</p>`;
+ d.innerHTML=`<div class="prof"></div>`;
  const T=giusto?4000:5000,f3=giusto?'giusto':'sbagliato',prof=d.firstChild;
- // ogni frame entra in dissolvenza sopra il precedente, che poi si toglie: tra i due non si vede mai il nero
- const frame=n=>{const im=new Image();im.alt='';im.src=`img/layton_${n}.jpg`;prof.append(im);setTimeout(()=>{while(prof.children.length>1)prof.firstChild.remove()},300)};
- frame('pensa1');setTimeout(()=>frame('pensa2'),T/3);setTimeout(()=>frame(f3+'3'),T*2/3);
- app.append(d);abbassa(9200);try{esito?.stop()}catch{}esito=suona(giusto?`correct_${i%2+1}`:'wrong_1');
+ // ogni frame sfuma nel nero (.15 s), poi il successivo ne riemerge
+ const via=()=>prof.lastChild?.classList.add('esce'),frame=n=>{via();setTimeout(()=>{prof.replaceChildren();const im=new Image();im.alt='';im.src=`img/layton_${n}.jpg`;prof.append(im)},prof.lastChild?150:0)};
+ frame('pensa1');setTimeout(()=>frame('pensa2'),T/3);setTimeout(()=>frame(f3+'3'),T*2/3);setTimeout(()=>frame(f3+'4'),T-150);
+ app.append(d);abbassa(9200,0);try{esito?.stop()}catch{}esito=suona(giusto?`correct_${i%2+1}`:'wrong_1');
  // setTimeout e non dopo(): il verdetto segue il suono anche con "Riduci movimento"
  setTimeout(()=>{
-  frame(f3+'4');d.querySelector('.attesa').remove();
-  if(giusto){S.guad=picOra(i);S.punti+=S.guad;S.p='esatto';salva();d.className='schermo si';d.insertAdjacentHTML('beforeend',`${grida('CORRECT!')}<span style="position:absolute;opacity:0">Correct!</span>`);setTimeout(()=>vai('esatto'),3400)}
+  if(giusto){S.guad=picOra(i);S.punti+=S.guad;S.p='esatto';salva();d.className='schermo si';d.insertAdjacentHTML('beforeend',`${grida('CORRECT!')}<span style="position:absolute;opacity:0">Correct!</span>`);setTimeout(via,3250);setTimeout(()=>vai('esatto'),3400)}
   else{S.err[i]++;let dono=false;if(S.err[i]%3===0&&S.mon<1&&S.ind[i]<3){S.mon++;dono=true}salva();occupato=false;
    d.className='schermo no';d.insertAdjacentHTML('beforeend',`${grida('INCORRECT')}<div class="scr"><p class="detto"><strong>${v} non è la risposta.</strong> ${e.no[v]||e.def}</p><div class="due">${S.ind[i]<3?'<button class="b vuoto" style="background:var(--panna)" data-a="aiutino">Un indizio</button>':''}<button class="b" data-a="riprova">Riprova</button></div></div>`);
    if(dono)setTimeout(()=>{suona('moneta');toast('Luke Le presta una moneta aiuto!')},900)}
