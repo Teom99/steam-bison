@@ -304,7 +304,7 @@ function verdetto(){
  d.innerHTML=`<div class="prof"></div>`;
  const T=giusto?4000:5000,f3=giusto?'giusto':'sbagliato',prof=d.firstChild,suono=giusto?`correct_${i%2+1}`:'wrong_1';
  // quando entrano i frame 1-4 (secondi dall'inizio del suono); il grido arriva a T. Prima del frame 1 lo schermo e' nero
- const F={correct_1:[0,1.00,1.99,4],correct_2:[0,.73,1.68,4],wrong_1:[1.85,2.35,2.85,3.35]}[suono];
+ const F={correct_1:[0,1.00,1.99,4],correct_2:[0,.73,1.68,4],wrong_1:[1.85,2.85,3.85,4.85]}[suono];
  // ogni frame sfuma nel nero (.15 s), poi il successivo ne riemerge: si chiama .15 s prima dell'accento
  const via=()=>prof.lastChild?.classList.add('esce'),frame=n=>{via();setTimeout(()=>{prof.replaceChildren();const im=new Image();im.alt='';im.src=`img/layton_${n}.jpg`;prof.append(im)},prof.lastChild?150:0)};
  ['pensa1','pensa2',f3+'3',f3+'4'].forEach((n,k)=>setTimeout(()=>frame(n),F[k]*1e3-(k?150:0)));
