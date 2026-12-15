@@ -127,48 +127,20 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 .memo .arn .pen{width:46px;border-radius:50%;padding:0}
 .memo .arn [aria-pressed=true]{border-color:var(--ottone)}
 .memo .arn .fine{background:var(--ottone);color:var(--bruno)}
-/* verdetto: l'automa ci pensa, poi reagisce */
-#verdetto{z-index:30;overflow:hidden;background:var(--bruno);color:var(--panna);align-items:center;justify-content:flex-end}
-#verdetto .fondo{position:absolute;left:50%;top:42%;width:240cqh;height:240cqh;margin:-120cqh 0 0 -120cqh;border-radius:50%;background:repeating-conic-gradient(#4A2D1B 0 9deg,#3B2314 9deg 18deg)}
-#verdetto.si .fondo{background:repeating-conic-gradient(#F3CB6C 0 9deg,#E0A93B 9deg 18deg);animation:rot 26s linear infinite}
-#verdetto.no{background:#2C4A55}#verdetto.no .fondo{background:repeating-conic-gradient(#33555F 0 9deg,#2C4A55 9deg 18deg)}
-#verdetto .automa{position:absolute;left:50%;top:46%;width:min(400px,104cqw,66cqh);aspect-ratio:1;transform:translate(-50%,-50%)}
-#verdetto .automa:not(.dubbio){top:auto;bottom:-4px;transform:translateX(-50%)}
-#verdetto .automa.dubbio{top:auto;bottom:172px;transform:translateX(-50%);width:min(390px,100cqw,55cqh)}
-#verdetto .automa>svg{width:100%;height:100%;overflow:visible}
+/* verdetto: il professore ci pensa (frame 1-3), poi reagisce (frame 4); lo schermo resta nero */
+#verdetto{z-index:30;overflow:hidden;background:#000;color:var(--panna);align-items:center;justify-content:flex-end}
+#verdetto .prof{position:absolute;inset:0}
+#verdetto .prof img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;animation:entra .15s ease-out both}
 #verdetto .scr{position:relative;width:100%;padding:0 22px 26px;text-align:center;display:grid;gap:12px}
 #verdetto .attesa{position:absolute;left:0;right:0;top:9cqh;text-align:center;font:400 38px/1.1 var(--num);color:var(--ottone)}
-#verdetto .grido{position:absolute;left:0;right:0;top:7cqh;text-align:center;font:400 58px/1 var(--num);color:var(--bruno);display:flex;justify-content:center}
-#verdetto .grido span{animation:lettera .5s calc(.08s*var(--i) + .1s) cubic-bezier(.2,1.8,.4,1) both;-webkit-text-stroke:0;text-shadow:0 3px 0 #FFF1C2}
+#verdetto .grido{position:absolute;left:0;right:0;top:7cqh;text-align:center;font:400 58px/1 var(--num);color:var(--ottone);display:flex;justify-content:center}
+#verdetto .grido span{animation:lettera .5s calc(.08s*var(--i) + .1s) cubic-bezier(.2,1.8,.4,1) both;-webkit-text-stroke:0;text-shadow:0 3px 0 #6E4610}
 @keyframes lettera{from{transform:translateY(-90px) scale(1.6);opacity:0}}
 #verdetto.no .grido{color:var(--panna)}#verdetto.no .grido span{animation:cade .6s calc(.05s*var(--i)) ease-out both;text-shadow:0 3px 0 #14282F}
 @keyframes cade{from{transform:translateY(-40px) rotate(-14deg);opacity:0}}
 #verdetto .detto{background:var(--panna);color:var(--bruno);border:3px solid var(--bruno);border-radius:14px;padding:12px 16px;text-align:center;text-wrap:balance;animation:compare .4s .5s both}
 #verdetto .due{animation:compare .4s .8s both}
-.automa g,.automa path,.automa circle{transform-box:fill-box}
-.au-testa{transform-origin:50% 100%}.au-occ{transform-origin:center}.au-ing{transform-origin:center;animation:rot 4s linear infinite}.au-chiave{transform-origin:100% 50%;animation:chiave 1.6s ease-in-out infinite}
 @keyframes rot{to{transform:rotate(360deg)}}
-@keyframes chiave{50%{transform:scaleY(.25)}}
-.pensa .au-testa{animation:pensa 2.4s ease-in-out infinite}
-@keyframes pensa{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
-.pensa .au-pup{animation:guarda 2.2s steps(1) infinite}
-@keyframes guarda{0%{transform:translate(-6px,-5px)}35%{transform:translate(7px,-5px)}70%{transform:translate(0,-8px)}}
-.pensa .au-ing{animation-duration:1.1s}
-.felice>svg{animation:salto .62s cubic-bezier(.3,0,.4,1) 3 alternate}
-@keyframes salto{from{transform:translateY(0) scaleY(.96)}to{transform:translateY(-26px)}}
-.felice .au-testa{animation:dondola .62s ease-in-out infinite alternate}
-@keyframes dondola{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-.felice .au-brS,.felice .au-brD{animation:evviva .31s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes evviva{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-.dubbio .au-testa{animation:dubbio .7s .1s cubic-bezier(.3,1.3,.5,1) both}
-@keyframes dubbio{from{transform:rotate(0)}to{transform:rotate(-13deg)}}
-.dubbio .au-ing{animation-play-state:paused}
-.dubbio .au-nuvola{animation:nuvola 2.6s .5s ease-out infinite both}
-@keyframes nuvola{0%{opacity:0;transform:translateY(14px) scale(.5)}25%,70%{opacity:1}100%{opacity:0;transform:translateY(-26px) scale(1.1)}}
-.au-st{transform-origin:center;animation:stella .9s calc(.13s*var(--i)) ease-in-out infinite alternate}
-@keyframes stella{from{transform:scale(.3) rotate(0);opacity:.2}to{transform:scale(1.1) rotate(40deg);opacity:1}}
-#lampo{position:absolute;inset:0;z-index:40;background:var(--panna);pointer-events:none;animation:lampo .7s ease-out both}
-@keyframes lampo{from{opacity:1}to{opacity:0}}
 /* esatto e targhetta */
 .quadro{position:relative;flex:0 1 110cqw;min-height:230px;overflow:hidden;background:var(--bruno)}
 .centro{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%)}
@@ -283,32 +255,6 @@ const sky=(()=>{const P='#E9D7A8',c='#F8EBCB';let g=`<rect y="58" width="390" he
  let f='<circle cx="187" cy="33" r="6"/>';for(const[x,y]of[[8,42],[20,42],[43,30],[50,30],[43,44],[108,38],[116,38],[140,46],[154,46],[222,34],[230,34],[252,44],[268,44],[325,28],[332,40],[354,40],[372,40]])f+=`<rect x="${x}" y="${y}" width="4" height="6"/>`;
  return `<svg class="sky" aria-hidden="true" viewBox="0 0 390 72"><g fill="${P}">${g}</g><g fill="${c}">${f}</g></svg>`})();
 const lente=(id,x,y)=>S.trovate.includes(id)?'':`<button class="lente" data-a="lente" data-id="${id}" style="left:${x}%;top:${y}%" aria-label="Un dettaglio curioso"></button>`;
-/* l'automa di Steam Bison: pose = pensa, felice, dubbio */
-function automa(posa){
- const I='stroke="#2A180D" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"',fel=posa==='felice',dub=posa==='dubbio';
- const occhio=x=>fel?`<circle cx="${x}" cy="118" r="30" fill="#8A5A12" ${I}/><circle cx="${x}" cy="118" r="21" fill="#DDF3EA"/><path d="M${x-13} 123q13-20 26 0" fill="none" stroke="#1C6A63" stroke-width="7" stroke-linecap="round"/>`
-  :`<circle cx="${x}" cy="118" r="30" fill="#8A5A12" ${I}/><circle cx="${x}" cy="118" r="21" fill="#DDF3EA"/><g class="au-pup"><circle cx="${x+(dub?6:0)}" cy="${dub?121:118}" r="10.500" fill="#1C6A63"/><circle cx="${x+(dub?9:3)}" cy="${dub?117:114}" r="3.500" fill="#fff"/></g>${dub?`<path d="M${x-23} ${x<180?108:113}A24 24 0 0 1 ${x+23} ${x<180?113:102}L${x+21} 96H${x-21}Z" fill="#C08A22" ${I} stroke-width="4"/>`:''}`;
- const bocca=fel?`<path d="M146 162q34 34 68 0Z" fill="#7C1F16" ${I}/><path d="M158 171q22 12 44 0l-6 8q-16 7-32 0Z" fill="#F0A884"/>`:dub?`<path d="M152 176q14-12 26-3t28-7" fill="none" ${I}/>`:`<path d="M166 172h28" fill="none" ${I}/>`;
- const mano=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="#C08A22" ${I}/>`;
- const brS=fel?`<g class="au-brS"><path d="M100 262Q52 236 46 176" fill="none" stroke="#2A180D" stroke-width="25" stroke-linecap="round"/><path d="M100 262Q52 236 46 176" fill="none" stroke="#C08A22" stroke-width="15" stroke-linecap="round"/>${mano(45,168)}<path d="M34 158l-9-13M45 151V134M56 157l8-13" fill="none" ${I} stroke-width="8"/></g>`
-  :`<g class="au-brS"><path d="M100 262Q62 290 88 330" fill="none" stroke="#2A180D" stroke-width="25" stroke-linecap="round"/><path d="M100 262Q62 290 88 330" fill="none" stroke="#C08A22" stroke-width="15" stroke-linecap="round"/>${mano(92,332)}</g>`;
- const brD=fel?`<g class="au-brD"><path d="M260 262Q308 236 314 176" fill="none" stroke="#2A180D" stroke-width="25" stroke-linecap="round"/><path d="M260 262Q308 236 314 176" fill="none" stroke="#C08A22" stroke-width="15" stroke-linecap="round"/>${mano(315,168)}<path d="M304 157l-8-13M315 151V134M326 158l9-13" fill="none" ${I} stroke-width="8"/></g>`
-  :`<g class="au-brD"><path d="M260 264Q306 270 270 224L232 196" fill="none" stroke="#2A180D" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M260 264Q306 270 270 224L232 196" fill="none" stroke="#C08A22" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>${mano(228,194)}</g>`;
- let d='';for(let i=0;i<8;i++)d+=`<rect x="-6" y="-35" width="12" height="14" transform="rotate(${45*i})"/>`;
- const st=(x,y,i,c='#FFF6E4')=>`<path class="au-st" style="--i:${i}" d="M${x} ${y-17}l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="${c}" stroke="#2A180D" stroke-width="3" stroke-linejoin="round"/>`;
- return `<div class="automa ${posa}"><svg viewBox="0 0 360 360" aria-hidden="true">
- <g class="au-chiave"><path d="M92 292H52M52 292c-8-26-38-22-38 0s30 26 38 0Z" fill="#8A5A12" ${I} stroke-width="7"/></g>
- <path d="M150 196h60v36h-60Z" fill="#8A5A12" ${I}/><path d="M152 208h56M152 220h56" stroke="#2A180D" stroke-width="4"/>
- <path d="M96 900V268q0-40 44-40h80q44 0 44 40v632Z" fill="#E0A93B" ${I}/><path d="M222 230q40 2 40 38v632h-30V268q0-26-10-38Z" fill="#C08A22"/><path d="M112 262q4-18 24-20" fill="none" stroke="#FBE7A8" stroke-width="7" stroke-linecap="round"/>
- <circle cx="180" cy="304" r="42" fill="#3B2314" ${I}/><g transform="translate(180 304)"><g class="au-ing" style="transform-box:view-box;transform-origin:0 0"><g fill="#D9523F">${d}<circle r="26"/></g><circle r="10" fill="#3B2314"/></g></g>
- ${[[112,346],[248,346],[112,290],[248,290]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#6E4610"/>`).join('')}
- ${fel||dub||posa==='pensa'?brS:''}
- <g class="au-testa"><path d="M180 46V22" ${I}/><circle cx="180" cy="17" r="11" fill="${fel?'#FFF1C2':dub?'#8FA3A8':'#D9523F'}" ${I}/>
- <path d="M72 108h-16v40h16M288 108h16v40h-16" fill="#C08A22" ${I}/><path d="M74 138Q74 44 180 44T286 138Q286 206 180 206T74 138Z" fill="#E0A93B" ${I}/><path d="M236 58Q284 80 284 138q0 62-80 66 52-22 52-72 0-46-20-74Z" fill="#C08A22"/><path d="M100 104q10-34 42-44" fill="none" stroke="#FBE7A8" stroke-width="8" stroke-linecap="round"/>
- <path d="M166 118h28" ${I}/>${occhio(136)}${occhio(224)}${bocca}${fel?'<ellipse cx="100" cy="158" rx="13" ry="8" fill="#D9523F" opacity=".55"/><ellipse cx="260" cy="158" rx="13" ry="8" fill="#D9523F" opacity=".55"/>':''}</g>
- ${brD}${fel?st(88,52,0)+st(276,44,2,'#8FC7B5')+st(22,96,4)+st(338,100,1)+st(180,-22,3,'#8FC7B5'):''}
- ${dub?'<g class="au-nuvola"><path d="M290 62q-16-4-14-20 2-14 18-14 4-16 22-14 18 0 20 18 16 2 14 18-2 14-20 14Z" fill="#E9F1EA" stroke="#2A180D" stroke-width="4"/><path d="M306 34a8 8 0 1 1 11 7q-5 2-5 8" fill="none" stroke="#2C4A55" stroke-width="5" stroke-linecap="round"/><circle cx="312" cy="57" r="3" fill="#2C4A55"/></g>':''}
- </svg></div>`}
 const grida=t=>`<div class="grido" aria-hidden="true">${[...t].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</div>`;
 /* ---------- schermate ---------- */
 let tm=[];const dopo=(f,ms)=>tm.push(setTimeout(f,calmo?Math.min(ms,300):ms));
@@ -355,16 +301,20 @@ function scrivi(){const x=$('#velo .vis');if(x)x.textContent=val;const r=$('.ris
 function verdetto(){
  if(occupato)return;occupato=true;
  const i=S.e,e=E[i],v=String(+val),giusto=v===e.ok,d=document.createElement('div');d.className='schermo';d.id='verdetto';d.setAttribute('role','status');
- d.innerHTML=`<div class="fondo"></div>${automa('pensa')}<p class="attesa">Vediamo…</p>`;
+ d.innerHTML=`<div class="prof"></div><p class="attesa">Vediamo…</p>`;
+ const T=giusto?4000:5000,f3=giusto?'giusto':'sbagliato',prof=d.firstChild;
+ // ogni frame entra in dissolvenza sopra il precedente, che poi si toglie: tra i due non si vede mai il nero
+ const frame=n=>{const im=new Image();im.alt='';im.src=`img/layton_${n}.jpg`;prof.append(im);setTimeout(()=>{while(prof.children.length>1)prof.firstChild.remove()},300)};
+ frame('pensa1');setTimeout(()=>frame('pensa2'),T/3);setTimeout(()=>frame(f3+'3'),T*2/3);
  app.append(d);abbassa(9200);try{esito?.stop()}catch{}esito=suona(giusto?`correct_${i%2+1}`:'wrong_1');
  // setTimeout e non dopo(): il verdetto segue il suono anche con "Riduci movimento"
  setTimeout(()=>{
-  const l=document.createElement('div');l.id='lampo';app.append(l);setTimeout(()=>l.remove(),800);
-  if(giusto){S.guad=picOra(i);S.punti+=S.guad;S.p='esatto';salva();d.className='schermo si';d.innerHTML=`<div class="fondo"></div>${automa('felice')}${grida('CORRECT!')}<span style="position:absolute;opacity:0">Correct!</span>`;setTimeout(()=>vai('esatto'),3400)}
+  frame(f3+'4');d.querySelector('.attesa').remove();
+  if(giusto){S.guad=picOra(i);S.punti+=S.guad;S.p='esatto';salva();d.className='schermo si';d.insertAdjacentHTML('beforeend',`${grida('CORRECT!')}<span style="position:absolute;opacity:0">Correct!</span>`);setTimeout(()=>vai('esatto'),3400)}
   else{S.err[i]++;let dono=false;if(S.err[i]%3===0&&S.mon<1&&S.ind[i]<3){S.mon++;dono=true}salva();occupato=false;
-   d.className='schermo no';d.innerHTML=`<div class="fondo"></div>${automa('dubbio')}${grida('INCORRECT')}<div class="scr"><p class="detto"><strong>${v} non è la risposta.</strong> ${e.no[v]||e.def}</p><div class="due">${S.ind[i]<3?'<button class="b vuoto" style="background:var(--panna)" data-a="aiutino">Un indizio</button>':''}<button class="b" data-a="riprova">Riprova</button></div></div>`;
+   d.className='schermo no';d.insertAdjacentHTML('beforeend',`${grida('INCORRECT')}<div class="scr"><p class="detto"><strong>${v} non è la risposta.</strong> ${e.no[v]||e.def}</p><div class="due">${S.ind[i]<3?'<button class="b vuoto" style="background:var(--panna)" data-a="aiutino">Un indizio</button>':''}<button class="b" data-a="riprova">Riprova</button></div></div>`);
    if(dono)setTimeout(()=>{suona('moneta');toast('Luke Le presta una moneta aiuto!')},900)}
- },giusto?4000:5000)}
+ },T)}
 function esatto(){
  const e=E[S.e],fine=S.e===2;
  app.innerHTML=`<main class="schermo" id="esatto"><div class="quadro"><div class="centro"><img src="img/ingranaggio.jpg" width="856" height="944" alt="Un grande ingranaggio d’ottone"><svg viewBox="0 0 390 430" role="img" aria-label="Cifra trovata: ${e.ok}"><g class="cifra">${cif(e.ok,197,218,1.15,'#062423')}${cif(e.ok,195,215,1.15,'#FFF6E4')}</g></svg></div></div>
@@ -441,7 +391,7 @@ addEventListener('resize',assetto);addEventListener('orientationchange',()=>setT
 /* ---------- avvio: si riparte dall'apertura, così il primo tocco accende la musica ---------- */
 if(S.p!=='apertura'){S.prec=S.p;S.p='apertura'}
 disegna();
-for(const n of['citta','valvole','automa','torta','ingranaggio','targhetta']){const i=new Image();i.src=`img/${n}.jpg`}
+for(const n of['citta','valvole','automa','torta','ingranaggio','targhetta',...['pensa1','pensa2','giusto3','giusto4','sbagliato3','sbagliato4'].map(f=>'layton_'+f)]){const i=new Image();i.src=`img/${n}.jpg`}
 }
 </script>
 </body>
