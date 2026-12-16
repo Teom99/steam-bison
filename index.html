@@ -135,9 +135,9 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 #verdetto .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 /* ultimo frame giusto: il professore trema e un contorno bianco fa un solo lampo e poi sparisce */
 #verdetto .botta img{animation:scossa .6s .1s linear both}
-#verdetto .botta .bordo{animation:scossa .6s .1s linear both,bordo .9s both}
+#verdetto .botta .bordo{animation:scossa .6s .1s linear both,bordo .3s both}
 @keyframes scossa{10%{translate:-14px 4px}20%{translate:12px -6px}30%{translate:-10px -3px}40%{translate:9px 5px}50%{translate:-7px 2px}60%{translate:5px -3px}75%{translate:-3px 1px}90%{translate:2px 0}100%{translate:0 0}}
-@keyframes bordo{0%{opacity:0}8%,40%{opacity:1}100%{opacity:0}}
+@keyframes bordo{0%{opacity:0}10%,35%{opacity:1}100%{opacity:0}}
 #verdetto .scr{position:relative;width:100%;padding:0 22px 26px;text-align:center;display:grid;gap:12px}
 #verdetto .grido{position:absolute;left:0;right:0;top:7cqh;text-align:center;font:400 58px/1 var(--num);color:var(--ottone);display:flex;justify-content:center}
 #verdetto .grido span{animation:lettera .5s calc(.08s*var(--i) + .1s) cubic-bezier(.2,1.8,.4,1) both;-webkit-text-stroke:0;text-shadow:0 3px 0 #6E4610}
