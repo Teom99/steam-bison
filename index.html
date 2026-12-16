@@ -130,8 +130,14 @@ img{display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:no
 /* verdetto: il professore ci pensa (frame 1-3), poi reagisce (frame 4); lo schermo resta nero */
 #verdetto{z-index:30;overflow:hidden;background:#000;color:var(--panna);align-items:center;justify-content:flex-end}
 #verdetto .prof{position:absolute;inset:0}
-#verdetto .prof img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation:entra .15s ease-out both}
-#verdetto .prof img.esce{animation:esce .15s ease-in forwards}@keyframes esce{to{opacity:0}}
+#verdetto .fr{position:absolute;inset:0;animation:entra .15s ease-out both}
+#verdetto .fr.esce{animation:esce .15s ease-in forwards}@keyframes esce{to{opacity:0}}
+#verdetto .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* ultimo frame giusto: il professore trema e un contorno bianco lampeggia e poi sparisce */
+#verdetto .botta img{animation:scossa .6s .1s linear both}
+#verdetto .botta .bordo{animation:scossa .6s .1s linear both,bordo .9s both}
+@keyframes scossa{10%{translate:-14px 4px}20%{translate:12px -6px}30%{translate:-10px -3px}40%{translate:9px 5px}50%{translate:-7px 2px}60%{translate:5px -3px}75%{translate:-3px 1px}90%{translate:2px 0}100%{translate:0 0}}
+@keyframes bordo{0%{opacity:0}8%,22%{opacity:1}30%{opacity:.15}38%,55%{opacity:1}100%{opacity:0}}
 #verdetto .scr{position:relative;width:100%;padding:0 22px 26px;text-align:center;display:grid;gap:12px}
 #verdetto .grido{position:absolute;left:0;right:0;top:7cqh;text-align:center;font:400 58px/1 var(--num);color:var(--ottone);display:flex;justify-content:center}
 #verdetto .grido span{animation:lettera .5s calc(.08s*var(--i) + .1s) cubic-bezier(.2,1.8,.4,1) both;-webkit-text-stroke:0;text-shadow:0 3px 0 #6E4610}
@@ -306,7 +312,7 @@ function verdetto(){
  // quando entrano i frame 1-4 (secondi dall'inizio del suono); il grido arriva a T. Prima del frame 1 lo schermo e' nero
  const F={correct_1:[1.00,1.80,2.60,3.40],correct_2:[.73,1.53,2.33,3.13],wrong_1:[1.85,2.65,3.45,4.25]}[suono];
  // ogni frame sfuma nel nero (.15 s), poi il successivo ne riemerge: si chiama .15 s prima dell'accento
- const via=()=>prof.lastChild?.classList.add('esce'),frame=n=>{via();setTimeout(()=>{prof.replaceChildren();const im=new Image();im.alt='';im.src=`img/layton_${n}.jpg`;prof.append(im)},prof.lastChild?150:0)};
+ const via=()=>prof.lastChild?.classList.add('esce'),frame=n=>{via();setTimeout(()=>{const fr=document.createElement('div'),b=n==='giusto4';fr.className=b?'fr botta':'fr';fr.innerHTML=`<img alt="" src="img/layton_${n}.jpg">${b?'<img alt="" class="bordo" src="img/layton_giusto4_bordo.png">':''}`;prof.replaceChildren(fr)},prof.lastChild?150:0)};
  ['pensa1','pensa2',f3+'3',f3+'4'].forEach((n,k)=>setTimeout(()=>frame(n),F[k]*1e3-(k?150:0)));
  app.append(d);abbassa(9200,0);try{esito?.stop()}catch{}esito=suona(suono);
  // setTimeout e non dopo(): il verdetto segue il suono anche con "Riduci movimento"
@@ -393,6 +399,7 @@ addEventListener('resize',assetto);addEventListener('orientationchange',()=>setT
 if(S.p!=='apertura'){S.prec=S.p;S.p='apertura'}
 disegna();
 for(const n of['citta','valvole','automa','torta','ingranaggio','targhetta',...['pensa1','pensa2','giusto3','giusto4','sbagliato3','sbagliato4'].map(f=>'layton_'+f)]){const i=new Image();i.src=`img/${n}.jpg`}
+new Image().src='img/layton_giusto4_bordo.png';
 }
 </script>
 </body>
